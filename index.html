@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viola Marconetto — Visual Artist & AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141210;
+    --bg2: #1c1916;
+    --paper: #f4ede0;
+    --ink: #1a1714;
+    --cream: #ede4d3;
+    --warm: #d4b896;
+    --accent: #c47a3a;
+    --accent2: #8b4513;
+    --muted: #6b5e52;
+    --white: #faf6f0;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(20,18,16,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--warm);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(196,122,58,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(139,69,19,0.08) 0%, transparent 50%);
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 38%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(196,122,58,0.2) 30%, rgba(196,122,58,0.2) 70%, transparent);
+  }
+
+  .hero-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.4s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .hero-subtitle-text {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--warm);
+    text-transform: uppercase;
+  }
+
+  .hero-divider {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border: 1px solid rgba(107,94,82,0.4);
+    padding: 0.3rem 0.75rem;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .tag:hover {
+    color: var(--accent);
+    border-color: rgba(196,122,58,0.5);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+
+  .scroll-hint span {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 4rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(196,122,58,0.3), transparent);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--warm);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .about-right {}
+
+  .skill-group {
+    margin-bottom: 2.5rem;
+  }
+
+  .skill-group-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .skill-group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(196,122,58,0.2);
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.35rem 0.8rem;
+    background: rgba(196,122,58,0.08);
+    border: 1px solid rgba(196,122,58,0.2);
+    color: var(--warm);
+    letter-spacing: 0.08em;
+  }
+
+  .pill.highlight {
+    background: rgba(196,122,58,0.15);
+    border-color: rgba(196,122,58,0.4);
+    color: var(--accent);
+  }
+
+  /* ─── AI WORK ─── */
+  .ai-section { background: var(--bg2); }
+
+  .ai-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(196,122,58,0.1);
+  }
+
+  .ai-card {
+    background: var(--bg2);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .ai-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(196,122,58,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .ai-card:hover { background: #211f1b; }
+  .ai-card:hover::before { opacity: 1; }
+
+  .ai-card-num {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+
+  .ai-card-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .ai-card-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .ai-card-tools {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tool-badge {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(196,122,58,0.25);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── GALLERY ─── */
+  .gallery-filters {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    background: transparent;
+    border: 1px solid rgba(107,94,82,0.4);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: rgba(196,122,58,0.12);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ─── CATEGORY DESCRIPTION ─── */
+  .cat-desc {
+    margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: 2px 1fr;
+    gap: 0 1.6rem;
+    align-items: start;
+    min-height: 3.2rem;
+  }
+
+  .cat-desc-bar {
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    margin-top: 0.15rem;
+  }
+
+  .cat-desc-inner {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .cat-desc-inner.fading {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .cat-desc-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .cat-desc-text {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--warm);
+    max-width: 68ch;
+  }
+
+  .cat-desc-note {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .gallery-grid {
+    columns: 3;
+    column-gap: 1rem;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: saturate(0.8);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+    filter: saturate(1);
+  }
+
+  .gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20,18,16,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+  }
+
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+  .gallery-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .gallery-item-caption {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--white);
+  }
+
+  .gallery-item-cat {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10,8,7,0.96);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 82vh;
+    object-fit: contain;
+    display: block;
+  }
+
+  .lightbox-caption {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--warm);
+    letter-spacing: 0.05em;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: var(--warm);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(196,122,58,0.15);
+    border: 1px solid rgba(196,122,58,0.3);
+    color: var(--accent);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+  }
+
+  .lightbox-nav:hover {
+    background: rgba(196,122,58,0.3);
+  }
+
+  .lightbox-prev { left: -4rem; }
+  .lightbox-next { right: -4rem; }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--bg2);
+    border-top: 1px solid rgba(196,122,58,0.12);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .contact-quote em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--warm);
+    transition: color 0.3s;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(107,94,82,0.2);
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  .contact-link-value {
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(107,94,82,0.15);
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-credits {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.7); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── GALLERY CATEGORIES ─── */
+  .gallery-item[data-cat="ink"] { }
+  .gallery-item[data-cat="gouache"] { }
+  .gallery-item[data-cat="character"] { }
+  .gallery-item[data-cat="line"] { }
+  .gallery-item[data-cat="3d"] { }
+  .gallery-item.hidden { display: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 0 2rem 5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .ai-cards { grid-template-columns: 1fr; }
+    .gallery-grid { columns: 2; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+    .nav-links { display: none; }
+    .lightbox-prev { left: -1rem; }
+    .lightbox-next { right: -1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Viola Marconetto</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#ai-work">AI Work</a></li>
+    <li><a href="#portfolio">Art Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-number">01 / Portfolio 2026</div>
+
+  <h1 class="hero-name">
+    Viola<br>
+    <em>Marconetto</em>
+  </h1>
+
+  <div class="hero-subtitle">
+    <span class="hero-subtitle-text">Visual Artist & Generative AI Engineer</span>
+    <span class="hero-divider"></span>
+    <span class="hero-subtitle-text">Paris · Turin</span>
+  </div>
+
+  <div class="hero-tags">
+    <span class="tag">Composition</span>
+    <span class="tag">Color Theory</span>
+    <span class="tag">Generative AI</span>
+    <span class="tag">3D Environments</span>
+    <span class="tag">ComfyUI</span>
+    <span class="tag">Diffusion Models</span>
+    <span class="tag">Character Design</span>
+    <span class="tag">Fine Arts</span>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">/ 01</span>
+    <h2 class="section-title">About</h2>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I am a <strong>multidisciplinary artist and AI engineer</strong> working at the intersection of traditional art and generative technology. My practice spans ink, gouache, watercolor, character design, 3D environment art, and AI-driven image synthesis.
+      </p>
+      <p>
+        Currently working at <strong>Ubisoft Paris</strong> as a Data Scientist specializing in Generative AI for visual content, I develop production pipelines using diffusion models, GANs, and transformer architectures — with a strong focus on aesthetic quality, composition, and visual storytelling.
+      </p>
+      <p>
+        I hold a <strong>Double MSc in Data Science and Computer Engineering</strong> (Télécom Paris / Polytechnic of Turin) and I am an active student at the <strong>Academy of Fine Arts of Paris</strong>, maintaining a deep, hands-on connection with traditional media.
+      </p>
+      <p>
+        My artwork has been exhibited at <strong>Cité Universitaire Paris</strong> and my explorations on real-time AI facial animation have been part of <strong>GDC 2024</strong> Ubisoft NEO NPCs presentation. I approach every image with both technical rigor and a trained artistic eye.
+      </p>
+    </div>
+
+    <div class="about-right reveal">
+      <div class="skill-group">
+        <div class="skill-group-label">Visual Disciplines</div>
+        <div class="skill-pills">
+          <span class="pill highlight">Composition</span>
+          <span class="pill highlight">Color Theory</span>
+          <span class="pill highlight">Lighting & Mood</span>
+          <span class="pill">Visual Storytelling</span>
+          <span class="pill">Character Design</span>
+          <span class="pill">3D Environment Art</span>
+          <span class="pill">Art Direction</span>
+          <span class="pill">Gouache</span>
+          <span class="pill">Ink Drawing</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">AI Image Generation</div>
+        <div class="skill-pills">
+          <span class="pill highlight">ComfyUI</span>
+          <span class="pill highlight">Stable Diffusion</span>
+          <span class="pill highlight">Diffusion Models</span>
+          <span class="pill highlight">Prompt Engineering</span>
+          <span class="pill">GANs</span>
+          <span class="pill">Text-to-Image Pipelines</span>
+          <span class="pill">ControlNet</span>
+          <span class="pill">Img2Img Workflows</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">3D & Production Tools</div>
+        <div class="skill-pills">
+          <span class="pill">Unreal Engine</span>
+          <span class="pill">Blender</span>
+          <span class="pill">Maya</span>
+          <span class="pill">Substance Painter</span>
+          <span class="pill">Houdini</span>
+          <span class="pill">ZBrush</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Credentials</div>
+        <div class="skill-pills">
+          <span class="pill highlight">GDC 2024 — Ubisoft</span>
+          <span class="pill highlight">Studies at Fine Arts of Paris</span>
+		  <span class="pill highlight">Master at Game Art Escape Studios of London</span>
+          <span class="pill">Double MSc Data Science</span>
+          <span class="pill">Peer-Reviewed Publication</span>
+          <span class="pill">Art Exposition, Paris</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI WORK -->
+<section id="ai-work" class="ai-section">
+  <div class="section-header reveal">
+    <span class="section-num">/ 02</span>
+    <h2 class="section-title">AI & Technical Work</h2>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="ai-cards reveal">
+    <div class="ai-card">
+      <div class="ai-card-num">01 / Production</div>
+      <h3 class="ai-card-title">Generative AI Image Pipelines</h3>
+      <p class="ai-card-desc">
+        At Ubisoft Paris, as Visuals Specialist I research and deploy multimodal generative AI systems for 2D, 3D, and video asset creation. I build ComfyUI workflows for concept art generation, style transfer, and asset iteration — bridging artistic direction with technical implementation in AAA pipelines.
+      </p>
+      <div class="ai-card-tools">
+        <span class="tool-badge">ComfyUI</span>
+        <span class="tool-badge">Stable Diffusion</span>
+        <span class="tool-badge">Diffusion Models</span>
+        <span class="tool-badge">ControlNet</span>
+        <span class="tool-badge">PyTorch</span>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-card-num">02 / Research</div>
+      <h3 class="ai-card-title">Prompt Engineering & Visual Annotation</h3>
+      <p class="ai-card-desc">
+        I evaluate and refine image generation quality across composition, lighting, color fidelity, and style coherence. My dual background — artist and engineer — lets me articulate precisely what makes an image succeed or fail, both technically and aesthetically.
+      </p>
+      <div class="ai-card-tools">
+        <span class="tool-badge">Visual Critique</span>
+        <span class="tool-badge">Prompt Engineering</span>
+        <span class="tool-badge">Annotation</span>
+        <span class="tool-badge">Dataset Curation</span>
+        <span class="tool-badge">RLHF</span>
+      </div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-card-num">03 / Collaboration</div>
+      <h3 class="ai-card-title">Art Direction & Cross-disciplinary Work</h3>
+      <p class="ai-card-desc">
+        As Jr Art Director at Ubisoft, I collaborated with concept artists and designers to align generative AI output with artistic vision. GDC 2024 participant for work on NPC's real-time AI animation. Active student at the Academy of Fine Arts of Paris.
+      </p>
+      <div class="ai-card-tools">
+        <span class="tool-badge">Art Direction</span>
+        <span class="tool-badge">GDC 2024</span>
+        <span class="tool-badge">Visual Feedback</span>
+        <span class="tool-badge">Fine Arts</span>
+        <span class="tool-badge">3D Graphics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <span class="section-num">/ 03</span>
+    <h2 class="section-title">Art Portfolio</h2>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="gallery-filters reveal">
+    <button class="filter-btn active" data-filter="all">All Work</button>
+    <button class="filter-btn" data-filter="gouache">Gouache Illustrations</button>
+    <button class="filter-btn" data-filter="ink">Ink Sketches</button>
+    <button class="filter-btn" data-filter="character">Character Studies</button>
+    <button class="filter-btn" data-filter="line">Line Art</button>
+    <button class="filter-btn" data-filter="3d">3D — Unreal Engine</button>
+  </div>
+
+  <div class="cat-desc" id="cat-desc">
+    <div class="cat-desc-bar"></div>
+    <div class="cat-desc-inner" id="cat-desc-inner">
+      <div class="cat-desc-title" id="cat-desc-title">All Work</div>
+      <p class="cat-desc-text" id="cat-desc-text">A selection of works across traditional and digital media — ink, gouache, character design, line art, and 3D environments. Each series reflects a different mode of enquiry, from gestural spontaneity to structured world-building.</p>
+    </div>
+  </div>
+
+  <div class="gallery-grid" id="gallery">
+
+    <!-- GOUACHE TATTOO -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Nature Tenderness" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776717302/IMG_1123_fsznqt.jpg" alt="Nature Tenderness">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Nature Tenderness</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>    
+	
+	<!-- GOUACHE TATTOO 2 -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Nature Tenderness II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776717301/IMG_1120_cf9ibn.jpg" alt="Nature Tenderness II">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Nature Tenderness II</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>	
+	
+	<!-- GOUACHE TATTOO 3 -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Nature Elegance" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776717301/IMG_1121_merew7.jpg" alt="Nature Elegance">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Nature Elegance</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- GOUACHE TATTOO 3 -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Golden Scales" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776717302/IMG_1122_u87wvy.jpg" alt="Golden Scales">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Golden Scales</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- CHARACTER -->
+    <div class="gallery-item" data-cat="character" data-caption="Elements" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238209/93551f1223ccc80adf6d515511766c36_bdaetr.jpg" alt="Elements">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Elements</span>
+          <span class="gallery-item-cat">Character Study</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait I" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238214/537a715c07cc7d9bad6a3f1a38477db4_mlyp6j.jpg" alt="Line Art">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait I</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D -->
+    <div class="gallery-item" data-cat="3d" data-caption="At The Carpentry — Unreal Engine" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238216/4170a926bcb1f88f18d0f2571f64f639_b8te2l.png" alt="3D Carpentry">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">At The Carpentry</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- INK -->
+    <div class="gallery-item" data-cat="ink" data-caption="Gesture Study" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238206/ad072efa9d5ab66c8f990e7377c9d690_uoi9kv.png" alt="Ink Sketch">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Gesture Study</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+	
+    <!-- GOUACHE 2 -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Night Dance" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238212/4153b00d748b342b5ba8a2a98590daed_bfvjze.png" alt="Night Dance">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Night Dance</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- CHARACTER 2 -->
+    <div class="gallery-item" data-cat="character" data-caption="Air" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238208/efeedf66595fe884b204889e3906277b_n2mosz.jpg" alt="Air">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Air</span>
+          <span class="gallery-item-cat">Character Study</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART 2 -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238214/7bf2f1deb7bb31d170b81b8dce5570ef_nzutf4.jpg" alt="Line Art 2">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait II</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 2 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Carpentry Detail I" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238219/d75b6e18b361558ab73ea425122de306_d7z179.png" alt="Carpentry Detail">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Carpentry Detail I</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- INK 2 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Pose Study I" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238206/99bb4c4484712f8742ef02adadc2a685_kaxixa.png" alt="Ink Sketch 2">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Pose Study</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- GOUACHE 3 -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Shelter" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238211/875234443692d11fd663dbc93b9ac0bb_jrdqtk.png" alt="Shelter">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Shelter</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- CHARACTER 3 -->
+    <div class="gallery-item" data-cat="character" data-caption="Water" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238209/fbfa63f028851363b85c9a8514eb6138_ivx5ws.jpg" alt="Water">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Water</span>
+          <span class="gallery-item-cat">Character Study</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART 3 -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait III" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238214/6550815970aa0277b731de37ea77316a_tkprmf.jpg" alt="Line Art 3">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait III</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 3 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Carpentry Detail II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238217/753d8137284a89d0591e7bd86f0ddd5d_lezosh.png" alt="Carpentry Detail 2">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Carpentry Detail II</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- INK 3 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Pose Study II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238207/0347e2f28b488080cfc78710ccdf0b7b_agemnl.png" alt="Ink Sketch 3">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Pose Study II</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>		
+	
+	<!-- GOUACHE -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Turin" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238212/553c78a2aeef125cae1e4dee150992c2_ihs88y.png" alt="Turin">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Turin</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>
+	
+    <!-- GOUACHE 4 -->
+    <div class="gallery-item" data-cat="gouache" data-caption="Grandparents" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238212/f4f9e4839e448cd24a6244eb5fd2eb52_kepa9b.png" alt="Grandparents">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Grandparents</span>
+          <span class="gallery-item-cat">Gouache</span>
+        </div>
+      </div>
+    </div>
+	
+    <!-- CHARACTER 4 -->
+    <div class="gallery-item" data-cat="character" data-caption="Air II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238210/fcf62a0136d9d9318dcb2a9b95d14471_syx7a3.png" alt="Air II">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Air II</span>
+          <span class="gallery-item-cat">Character Study</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART 4 -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait IV" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238213/0f52cc5ccc564038b4a6ec15dfe03275_ufdalw.jpg" alt="Line Art 4">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait IV</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 4 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Carpentry Detail III" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238217/6e2dbfcda187460fbf84aff64ff4e065_arwkcd.png" alt="Carpentry Detail 3">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Carpentry Detail III</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- INK 4 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Pose Study III" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238206/94a722f3dd336c74fe6556edc6471cca_syal2m.png" alt="Ink Sketch 4">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Pose Study III</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+	
+    <!-- CHARACTER 5 -->
+    <div class="gallery-item" data-cat="character" data-caption="Fire II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238208/86d52d9279cd36d74f0879d4bb94771d_ocil2b.jpg" alt="Fire II">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Fire II</span>
+          <span class="gallery-item-cat">Character Study</span>
+        </div>
+      </div>
+    </div>
+	
+    <!-- CHARACTER 6 (China Portraits) -->
+    <div class="gallery-item" data-cat="character" data-caption="China Portraits" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238210/1d542288b2a20dc1ef493c8dc0d8213f_nfcnal.png" alt="China Portraits">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">China Portraits</span>
+          <span class="gallery-item-cat">Character Study</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART 5 -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait V" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238212/f2feb2b7dec43355a0ae361d43878a78_da1s1v.jpg" alt="Line Art 5">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait V</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART 6 -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait VI" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238212/00775e8d5e8a3aff37ec27443785e1b1_kihtnl.jpg" alt="Line Art 6">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait VI</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- LINE ART 7 -->
+    <div class="gallery-item" data-cat="line" data-caption="Aura Portrait VII" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238212/394ed54ba4732bab601a653c19e09d90_fww0sc.jpg" alt="Line Art 7">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Aura Portrait VII</span>
+          <span class="gallery-item-cat">Line Art</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 5 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Carpentry Detail IV" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238218/78ddc3056a0c930ce1f6fbde67687af0_iisdtr.png" alt="Carpentry Detail 4">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Carpentry Detail IV</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 6 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Light Study" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238219/f1e353ea092956c5b2fb28f75623b6b0_xvxnbx.png" alt="Light Study">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Light Study</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 7 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Light Study II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238216/472856b45d3651a94382592fc1a41f74_qt395x.png" alt="Light Study 2">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Light Study II</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 8 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Atmosphere & Storytelling" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238218/7e9d700f46788158605c3f0028326f01_hio8jy.png" alt="Atmosphere & Storytelling">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Atmosphere & Storytelling</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 9 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Atmosphere & Storytelling II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238216/8427a73d09a9fbe43ec12c375cb20278_oelnrv.png" alt="Atmosphere & Storytelling 2">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Atmosphere & Storytelling II</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- 3D 10 -->
+    <div class="gallery-item" data-cat="3d" data-caption="Atmosphere & Storytelling III" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238215/3d4771e344d59d1673200745aee353be_wz8fa6.png" alt="Atmosphere & Storytelling 3">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Atmosphere & Storytelling III</span>
+          <span class="gallery-item-cat">3D / Unreal Engine</span>
+        </div>
+      </div>
+    </div>
+	
+	
+	<!-- INK 5 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Pose Study IV" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238205/ead80951fa7bf2b282bdcb8ef6eb49d8_oiax39.png" alt="Ink Sketch 5">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Pose Study IV</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+   
+   	<!-- INK 6 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Pose Study VI" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238205/612c25bee1b2a26923604ec1a856b380_whg53e.png" alt="Ink Sketch 6">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Pose Study VI</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+	
+    <!-- INK 7 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Nature Study I" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238205/154034ed66fcfb845324329f2ec11064_a5hxir.png" alt="Ink Sketch 7">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Nature Study I</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+	
+	<!-- INK 8 -->
+    <div class="gallery-item" data-cat="ink" data-caption="Nature Study II" onclick="openLightbox(this)">
+      <img src="https://res.cloudinary.com/dnbn4zls4/image/upload/v1776238207/b991cd9b706527b4b402b56ae581cfd8_zttgua.png" alt="Ink Sketch 8">
+      <div class="gallery-item-overlay">
+        <div class="gallery-item-meta">
+          <span class="gallery-item-caption">Nature Study II</span>
+          <span class="gallery-item-cat">Ink Sketch</span>
+        </div>
+      </div>
+    </div>
+  <!-- /gallery -->
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header reveal">
+    <span class="section-num">/ 04</span>
+    <h2 class="section-title">Contact</h2>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-quote reveal">
+      I love to work at the edge of<br>
+      <em>artistic intuition</em><br>
+      and <em>machine intelligence</em>.
+    </div>
+
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:viola.marconetto@gmail.com">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">viola.marconetto@gmail.com</span>
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/viola-marconetto/" target="_blank">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">linkedin.com/in/viola-marconetto</span>
+      </a>
+      <a class="contact-link" href="tel:+33610684380">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-value">+33 06 10 68 43 80</span>
+      </a>
+      <a class="contact-link" href="#">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-value">Paris, France — open to relocation and remote</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Viola Marconetto — All artworks are original works</span>
+  <span class="footer-credits">AI Engineer · Visual Artist · Fine Arts of Paris</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+  </div>
+</div>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 100 * (i % 3));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Category descriptions
+  const catDescriptions = {
+    all: {
+      title: 'All Work',
+      text: 'A selection of works across traditional and digital media — ink, gouache, character design, line art, and 3D environments. Each series reflects a different mode of enquiry, from gestural spontaneity to structured world-building.'
+    },
+    gouache: {
+      title: 'Gouache Illustrations',
+      text: 'Color explorations with gouache, experimenting with light, mood, and composition. Gouache\'s opacity and richness make it ideal for studying how color and value shape the emotional reading of a scene.'
+    },
+    ink: {
+      title: 'Ink Sketches',
+      text: 'A collection of spontaneous sketches exploring rhythm, gesture, and emotion through ink. Working without the possibility of erasing forces a commitment to each mark — the practice is as much about decision-making as it is about drawing.'
+    },
+    character: {
+      title: 'Character Studies',
+      text: 'Explorations in character design — experimenting with shapes, colors, and personality to find the visual voice of each figure. Each study is an attempt to distill a presence into a silhouette, a palette, a posture.'
+    },
+    line: {
+      title: 'Line Art',
+      text: 'Stylized reinterpretations based on photographic portraits that captured people\'s "auras." The project combines artistic study with early UI art direction research for a game prototype.',
+      note: 'Source photographs are not my own'
+    },
+    '3d': {
+      title: '3D — At The Carpentry',
+      text: 'An Unreal Engine project where I handled every step of the pipeline, from modeling and texturing to lighting and composition. It was an opportunity to translate artistic instincts into an interactive space, and to understand how light and scale create atmosphere in real time.',
+      note: 'Full pipeline: modeling · texturing · lighting · Unreal Engine'
+    }
+  };
+
+  function updateCatDesc(filter) {
+    const inner = document.getElementById('cat-desc-inner');
+    const desc = catDescriptions[filter] || catDescriptions['all'];
+    inner.classList.add('fading');
+    setTimeout(() => {
+      document.getElementById('cat-desc-title').textContent = desc.title;
+      document.getElementById('cat-desc-text').textContent = desc.text;
+      // Handle optional note
+      const existing = document.querySelector('.cat-desc-note');
+      if (existing) existing.remove();
+      if (desc.note) {
+        const note = document.createElement('span');
+        note.className = 'cat-desc-note';
+        note.textContent = desc.note;
+        document.getElementById('cat-desc-text').insertAdjacentElement('afterend', note);
+      }
+      inner.classList.remove('fading');
+    }, 320);
+  }
+
+  // Gallery filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (filter === 'all' || item.dataset.cat === filter) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+      updateCatDesc(filter);
+    });
+  });
+
+  // Lightbox
+  let currentItems = [];
+  let currentIndex = 0;
+
+  function openLightbox(el) {
+    const items = [...document.querySelectorAll('.gallery-item:not(.hidden)')];
+    currentItems = items;
+    currentIndex = items.indexOf(el);
+    showLightboxItem(currentIndex);
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showLightboxItem(idx) {
+    const item = currentItems[idx];
+    const img = item.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox-img').alt = img.alt;
+    document.getElementById('lightbox-caption').textContent = item.dataset.caption || item.querySelector('.gallery-item-caption')?.textContent || '';
+  }
+
+  function navigateLightbox(dir) {
+    currentIndex = (currentIndex + dir + currentItems.length) % currentItems.length;
+    showLightboxItem(currentIndex);
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeLightboxOnBg(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  });
+</script>
+
+</body>
+</html>
